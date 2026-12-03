@@ -1,0 +1,48 @@
+{
+    "name": "tickalive/gamepay-open",
+    "description": "Game-grade payment gateway - client-owned channels and keys",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["payment-gateway", "game-payment", "webman", "cross-border-payment"],
+    "authors": [
+        {"name": "GamePay Contributors", "role": "Developer"}
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "workerman/webman-framework": "~2.0",
+        "monolog/monolog": "^2.0",
+        "webman/console": "^1.2",
+        "guzzlehttp/guzzle": "^7.15.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5.62"
+    },
+    "suggest": {
+        "ext-event": "For better event-loop performance",
+        "ext-redis": "For Redis-based idempotency and rate limiting"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app/"
+        },
+        "files": ["support/helpers.php"]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {"webman/console": true},
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit --colors=always",
+        "test:unit": "phpunit --testsuite unit",
+        "test:integration": "phpunit --testsuite integration --testdox",
+        "evidence:export": "git log --pretty=format:'COMMIT %H%nAUTHOR %an <%ae>%nAUTHORTIME %aI%nCOMMITTIME %cI%nSIGN %G?%nSUBJECT %s%nBODY %b%n---END---' > evidence/commits/commit-log.txt"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
